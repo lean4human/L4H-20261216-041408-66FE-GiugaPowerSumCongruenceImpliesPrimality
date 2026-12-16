@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 和 1 由下界排除，2 是第一个纳入的值。若把 1 纳入，空和加一可被 1 整除且 1 非素，会产生与 Tipu 的范围不符的反例。",
+      "clause": "domain",
+      "conclusion": "合格的 n 可为素数或合数。在同余成立时要求素性，因此在此定义域中失败的值必是正合数。",
+      "definitions": "Lean 的 ℕ 包含 0。前置条件 2 ≤ n 保留所有有素性分类意义的整数，并涵盖每个正合数。",
+      "dependencies": "范围核对用到自然数中 n ≥ 2 时非素等价于合数，并用 Tipu 的正合数措辞消解 Borwein 反例问句中 non-prime 的范围。",
+      "hypotheses": "2 ≤ n 是整条蕴含的首项前提。满足它的 n 才进入幂和同余的检验。",
+      "nonvacuity": "n = 2 落在全称范围内且幂和同余成立，表明数域及同余前提可以同时满足。",
+      "quantifiers": "Borwein 第 40 页以“For each integer n”引出公式。Tipu 第 158 页的正合数表述固定了反例域，冻结稿以全称量词遍历 n ≥ 2 的每个自然数。",
+      "scope_and_credit": "具体范围依据 Borwein 第 40 页和 Tipu 第 158 页。猜想归于 Giuseppe Giuga，两篇后引期刊提供了可逐项核对的文本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 时只计算 1 的一次幂。由于 n ≥ 2，n−1 至少为 1，开区间既排除底数 0 也排除 n。",
+      "clause": "power-sum-congruence",
+      "conclusion": "整除式是推出素性的前提。双语题面显示了同一公式，保留上下端点、指数、负号和模数。",
+      "definitions": "Finset.Ioo 0 n 在自然数中恰为 1 至 n−1。Finset.sum 将 k ^ (n - 1) 逐项相加，和式的模数在整除式中直接是 n。",
+      "dependencies": "算术对应只用正模数下的同余与整除等价、自然数开区间和有限求和。中英及英语回退、冻结正文的公式均用站点 KaTeX 0.19.1 严格渲染。",
+      "hypotheses": "记幂和为 S，则 S 模 n 同余于 −1 当且仅当 n 整除 S + 1。冻结式 n ∣ 1 + S 由加法交换律表达同一个条件。",
+      "nonvacuity": "n = 2 时加一后的和为 2，余数为 0。n = 4 时加一后的和为 37，余数为 1，算例区分了前提成立与未成立。",
+      "quantifiers": "对每个固定的 n ≥ 2，求和遍历从 1 至 n−1 的每个整数一次。指数 n−1 随 n 固定，底数 k 随求和变化。",
+      "scope_and_credit": "两篇期刊均用指数 n−1、余数 −1 和模数 n。Tipu 以 j 作求和指标，Borwein 与冻结稿以 k 作指标，表示同一求和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小素数 2 服从同余且满足结论。最小合数 4 的幂和为 36，模 4 为 0，故无法用作要求余数 −1 的反例。",
+      "clause": "primality-implication",
+      "conclusion": "证明蕴含就对 Borwein 的存在性问句回答否，并确立 Tipu 所述的无合数反例命题。任何满足精确同余的正合数都能否证它。",
+      "definitions": "Nat.Prime n 对应题面的“n 是素数”。在 n ≥ 2 的自然数域内，它的否定恰好说明 n 是合数。",
+      "dependencies": "用费马小定理解释为什么源文双向式的未决方向是同余推出素性，并用经典量词和蕴含否定给出反例的精确逻辑形式。",
+      "hypotheses": "反例须同时满足 n ≥ 2 与 n ∣ 1 + S。给出一个一般合数、一个弱 Giuga 数或一个单独的 Carmichael 数，仍需检验这一整除条件。",
+      "nonvacuity": "素数方向由费马小定理把每一项化为模 p 的 1。对 p = 2 可直接验证前提，所以该蕴含包含真实的同余实例。",
+      "quantifiers": "命题对每个自然数 n 同时要求下界和同余作前提。其经典否定是存在至少一个满足下界、同余但非素的 n。",
+      "scope_and_credit": "朱加的素因子判据、Borwein 等人的反例位数下界和 Tipu 的计数上界属于已知进展。冻结目标仍对应两篇期刊都未回答的复合数反例问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f93f22cad1240ef29ab488c0a5c950f7403822195922215bd2d7924d2497a5eb",
+  "repository": "lean4human/L4H-20261216-041408-66FE-GiugaPowerSumCongruenceImpliesPrimality",
+  "reviewer_operation": "site-review-dfDXaS40In-GyyfxvRdXlZb3u4TrOFFrDTKmxy4mp6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "院方总索引印刷第 55 页、PDF 第 53 页核实 Giuseppe Giuga、1950 年、第 83 卷和起页 511。Borwein 等人 1996 年印刷第 40 页第 1 节明确把猜想归于朱加，并在用费马小定理给出素数方向后问：“Does there exist a non-prime n such that s_n ≡ −1 mod n?” Tipu 2007 年印刷第 158 页摘要写 positive composite integers，第 1 节逐式重述朱加猜想，确认反例域、求和端点、指数、余数和模数。两篇期刊的精确文本足以核定本站命题。1950 原刊的意大利文题句、公式及确切印刷题页仍待核。Borwein 第 49 页 [3] 与 Tipu 第 160 页 [7] 均著录 511–528 和 1950，zbMATH 0045.01801 著录 511–518 和 1951。冻结稿已把 511–528 限定为 Borwein 书目所载，原卷末页及书目年份差异保留待考，可以受理。管理记录的 origin 保留朱加、历史归属年份 1950 与实际核读来源年 1996。Borwein 第 44 页报告至少 13,887 位的下界，Tipu 第 159 页定理 1 给出计数上界，两者都容许反例存在。故 form/conjecture、source/research-paper、targetRegistration.kind=open-question 和不标完整解答角色的引文与证据一致。数论、素数及经典名题标签和中英文标签值均核对了当期词表。",
+  "source_digest": "1255ecafa629cb37f292ebfab477c5930ac6bc5e027fb1b6e0272dbdfcac9244",
+  "target_id": "proposition"
+}

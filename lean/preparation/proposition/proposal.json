@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a natural number with $n\\ge 2$.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=1}^{n-1} k^{n-1} \\equiv -1 \\pmod{n}.\n$$",
+      "id": "power-sum-congruence",
+      "lean_fragment": "n ∣ 1 + Finset.sum (Finset.Ioo 0 n) (fun k : ℕ => k ^ (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Giuga’s conjecture asserts that $n$ is prime whenever\n$$\n\\sum_{k=1}^{n-1} k^{n-1} \\equiv -1 \\pmod{n}.\n$$\nProve or refute this implication for all such $n$.",
+      "id": "primality-implication",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n  n ∣ 1 + Finset.sum (Finset.Ioo 0 n) (fun k : ℕ => k ^ (n - 1)) →\n  Nat.Prime n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8edf86ca8b43f227ba9307d2d834adfe5a427fdf",
+  "reading": {
+    "en": {
+      "contribution": "A proof would complete the primality criterion. A disproof can give one positive composite whose powers, from base 1 through n minus 1 and each raised to n minus 1, sum to minus one modulo n.",
+      "credit": "Giuseppe Giuga is credited with posing the conjecture in 1950 and establishing a prime-divisor criterion. Borwein, Borwein, Borwein and Girgensohn give the counterexample question on page 40 of their 1996 paper. Vicentiu Tipu explicitly restates it for composite integers on page 158 of his 2007 paper.",
+      "motivation": "Fermat’s little theorem gives the power-sum congruence for every prime. If the converse holds, the same congruence characterizes primes. A composite satisfying it would refute Giuga’s conjecture.",
+      "statement": "Let $n$ be a natural number with $n\\ge 2$. Giuga’s conjecture asserts that $n$ is prime whenever\n$$\n\\sum_{k=1}^{n-1} k^{n-1} \\equiv -1 \\pmod{n}.\n$$\nProve or refute this implication for all such $n$.",
+      "title": "Giuga’s Conjecture on Primality"
+    },
+    "zh": {
+      "contribution": "证明该蕴含即可确立素性判据。否证可以给出一个正合数，使前 n 减 1 个正整数各自的 n 减 1 次幂之和模 n 同余于负一。",
+      "credit": "猜想及素因子判据归于朱塞佩·朱加。Borwein 等人于 1996 年在第 40 页写出反例问题并追溯至朱加 1950 年的论文。维琴丘·蒂普于 2007 年在第 158 页明确重述了合数反例问题。",
+      "motivation": "费马小定理保证每个素数都满足这个幂和同余。若逆向蕴含成立，该同余就能刻画素数。一个满足同余的合数即可否证朱加猜想。",
+      "statement": "设 $n$ 是满足 $n\\ge 2$ 的自然数。朱加猜想断言，若\n$$\n\\sum_{k=1}^{n-1} k^{n-1} \\equiv -1 \\pmod{n}.\n$$\n则 $n$ 是素数。证明或否证这个全称蕴含。",
+      "title": "朱加素性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-041408-66FE-GiugaPowerSumCongruenceImpliesPrimality",
+  "review_scope": {
+    "boundary_cases": "n = 2 纳入，幂和只有 1，故加一后可被 2 整除。n = 1 时空和会使 1 整除 1，2 ≤ n 过滤了这个不属于合数范围的值。n = 0 同样被下界排除。",
+    "correspondence": {
+      "conclusion": "在两个前提成立时得到 Nat.Prime n。对每个 n 都成立就排除全部正合数反例。",
+      "correspondence": "Borwein 的双向式中，素数推出同余由费马小定理给出。冻结稿和 Lean 均陈述其后反例问句所对应的未决方向。经典地否定该全称蕴含，等价于存在满足同余的正合数。",
+      "definitions": "幂和的底数逐个取 1 至 n−1，指数固定为 n−1。冻结目标以 ℕ 上的 Finset.Ioo 0 n 取出这些底数，按同一指数求和。",
+      "hypotheses": "对自然数 n 假设 2 ≤ n 且幂和模 n 同余于 −1。幂和加 1 后能被 n 整除，所以 Lean 在自然数中使用自然数的整除关系表达这项同余。",
+      "reviewer": "site-review-dfDXaS40In-GyyfxvRdXlZb3u4TrOFFrDTKmxy4mp6Q",
+      "scope": "审的是朱加素性猜想中的复合数反例问题。1950 年提出的归属由院方目录和期刊转引支持。原刊意大利文原句、正式题页与末页待查，511–528 明确按 Borwein 等人的书目记载。",
+      "source_statement": "Borwein 等人 1996 年第 40 页第 1 节在费马小定理之后问，是否存在满足该幂和同余的非素数。Tipu 2007 年第 158 页把这个问题精确重述为不存在满足同一同余的正合数。"
+    },
+    "dependencies": "目标正文直接使用 Mathlib 提供的自然数素性、幂、整除和 Finset 运算。源文对应性由两篇期刊的公式、费马小定理给出的反向和经典量词否定推出。此次核对的是冻结陈述。",
+    "domains": "n 与 k 均取自然数。n ≥ 2，而 0 < k < n。Tipu 的正合数范围等价于在 n ≥ 2 的自然数域内要求 n 非素。",
+    "nonvacuity": "n = 2 同时满足数域与同余前提。正合数 n = 4 时和加一为 37，模 4 余 1，说明合数成为反例仍须满足同余。",
+    "preparer": "site-publication-8edf86ca8b43f227ba9307d2d834adfe5a427fdf",
+    "reviewer": "site-review-dfDXaS40In-GyyfxvRdXlZb3u4TrOFFrDTKmxy4mp6Q",
+    "source_sha256": "1255ecafa629cb37f292ebfab477c5930ac6bc5e027fb1b6e0272dbdfcac9244",
+    "target_digest": "b8460f40e6a17967bc84f6d466912bba9bbd375acc902fa787590446de973fd4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giuseppe Giuga"
+    ],
+    "locator": "Borwein et al. (1996), p. 40, §1, the displayed Conjecture and the ensuing question about a nonprime satisfying the power-sum congruence. Their reference [3] gives Giuga’s 1950 article.",
+    "path": "README.md",
+    "prior_credit": "Giuseppe Giuga posed the conjecture and established a prime-divisor criterion, as credited by Borwein et al. in Theorem 1. Fermat’s little theorem gives the implication from primality to the congruence. The same article reports a computational lower bound on the size of any counterexample. Tipu bounds the count of possible counterexamples.",
+    "revision": "8edf86ca8b43f227ba9307d2d834adfe5a427fdf",
+    "sha256": "1255ecafa629cb37f292ebfab477c5930ac6bc5e027fb1b6e0272dbdfcac9244"
+  },
+  "source_digest": "1255ecafa629cb37f292ebfab477c5930ac6bc5e027fb1b6e0272dbdfcac9244",
+  "sources": {
+    "README.md": {
+      "sha256": "1255ecafa629cb37f292ebfab477c5930ac6bc5e027fb1b6e0272dbdfcac9244"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n →\n  n ∣ 1 + Finset.sum (Finset.Ioo 0 n) (fun k : ℕ => k ^ (n - 1)) →\n  Nat.Prime n\n)\n",
+    "state": "preparing",
+    "target_digest": "b8460f40e6a17967bc84f6d466912bba9bbd375acc902fa787590446de973fd4"
+  },
+  "target_id": "proposition"
+}
